@@ -1,0 +1,41 @@
+import java.io.*;
+import java.util.*;
+
+public class Main {
+
+    static BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+    static StringBuilder sb = new StringBuilder();
+    static StringTokenizer st;
+    static int n;
+    static int[] x, rank;
+    static List<Integer> seq;
+
+    static void input() throws IOException {
+        n = Integer.parseInt(br.readLine());
+        x = new int[n];
+        seq = new ArrayList<>();
+        rank = new int[n];
+        st = new StringTokenizer(br.readLine());
+        Set<Integer> set = new HashSet<>();
+        for (int i = 0; i < n; ++i) {
+            x[i] = Integer.parseInt(st.nextToken());
+            set.add(x[i]);
+        }
+        seq.addAll(set);
+        Collections.sort(seq);
+    }
+
+    static void solution() {
+        for (int i = 0; i < n; ++i) {
+            rank[i] = Collections.binarySearch(seq, x[i]);
+        }
+        for (int i = 0; i < n; ++i) {
+            System.out.print(rank[i] + " ");
+        }
+    }
+
+    public static void main(String[] args) throws IOException {
+        input();
+        solution();
+    }
+}
