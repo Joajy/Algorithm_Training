@@ -11,11 +11,11 @@ public class Main {
 
     static void input() throws IOException {
         n = Integer.parseInt(br.readLine());
-        stickers = new int[2][n + 2];
-        dp = new int[2][n + 2];
+        stickers = new int[2][n];
+        dp = new int[2][n + 1];
         for (int i = 0; i < 2; ++i) {
             st = new StringTokenizer(br.readLine());
-            for(int j = 2; j <= n + 1; ++j) {
+            for(int j = 0; j < n; ++j) {
                 stickers[i][j] = Integer.parseInt(st.nextToken());
             }
         }
@@ -23,12 +23,12 @@ public class Main {
     }
 
     static void solution() {
-        for(int j = 2; j <= n + 1; ++j) {
+        for(int j = 1; j <= n; ++j) {
             for (int i = 0; i < 2; ++i) {
-                dp[i][j] = Math.max(Math.max(dp[1 - i][j - 1], dp[i][j - 2]), dp[1 - i][j - 2]) + stickers[i][j];
+                dp[i][j] = Math.max(dp[1 - i][j - 1] + stickers[i][j - 1], dp[i][j - 1]);
             }
         }
-        System.out.println(Math.max(dp[0][n + 1], dp[1][n + 1]));
+        System.out.println(Math.max(dp[0][n], dp[1][n]));
     }
 
     public static void main(String[] args) throws IOException {
